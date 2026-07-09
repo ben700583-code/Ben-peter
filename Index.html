@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>REGISTRATION</title>
+
+    <style>
+        #full {
+            width: 450px;
+            padding-left: 10px;
+            border: 5px solid blue;
+        }
+
+        .full2 {
+            width: 400px;
+            height: 30px;
+            margin-bottom: 10px;
+        }
+
+        .form1 {
+            display: flex;
+            justify-content: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        button {
+            margin-left: 150px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>REGISTRATION FORM</h2>
+
+    <form class="form1" action="resister.html">
+
+        <fieldset id="full">
+
+            <h3>Climate Research</h3>
+
+            <label>First Name:</label><br>
+            <input class="full2" type="text" name="firstName" required autofocus><br>
+
+            <label>Last Name:</label><br>
+            <input class="full2" type="text" name="lastName" required><br>
+
+            <label>Email:</label><br>
+            <input class="full2" type="email" name="email" required><br>
+
+            <label>Phone Number:</label><br>
+            <input class="full2" type="tel" name="phoneNumber" required><br>
+
+            <label>Gender:</label><br>
+            <input type="radio" name="gender" value="male" required> Male
+            <input type="radio" name="gender" value="female"> Female
+            <input type="radio" name="gender" value="other"> Other
+            <br><br>
+
+            <label>Residential City:</label><br>
+
+            <select class="full2" name="city" required>
+                <option value="">Select City</option>
+                <option value="Kiambu">Kiambu</option>
+                <option value="Nairobi">Nairobi</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Nakuru">Nakuru</option>
+                <option value="Nyandarua">Nyandarua</option>
+            </select><br>
+
+            <label>Password:</label><br>
+            <input id="password" class="full2" type="password" name="password" required><br>
+
+            <label>Confirm Password:</label><br>
+            <input id="confirmPassword" class="full2" type="password" name="confirmPassword" required><br>
+
+            <button type="submit">Register</button>
+
+        </fieldset>
+
+    </form>
+
+    <script>
+        let form = document.querySelector("form");
+        let password = document.getElementById("password");
+        let confirmPassword = document.getElementById("confirmPassword");
+
+        form.addEventListener("submit", function(event) {
+
+            if (password.value !== confirmPassword.value) {
+                event.preventDefault();
+                alert("Passwords do not match.");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
